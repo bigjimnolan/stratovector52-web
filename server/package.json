@@ -1,0 +1,13 @@
+{
+  "name": "consulting-web-contact-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thin Node.js contact forwarding backend running behind nginx",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.700.0"
+  }
+}

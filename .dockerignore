@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+terraform
+scripts
+server/node_modules
+README.md
+TODO.md
+Makefile
+Dockerfile
+.env
+.env.example
+*.tfstate*
+*.log

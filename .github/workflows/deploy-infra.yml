@@ -1,0 +1,73 @@
+name: Deploy Infrastructure (Terraform)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'terraform/**'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform-apply:
+    name: Apply AWS Infrastructure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Deployment Configuration
+        id: check-config
+        run: |
+          if [ -z "${{ secrets.AWS_TF_DEPLOY_ROLE_ARN }}" ] || [ -z "${{ secrets.TF_STATE_BUCKET }}" ] || [ -z "${{ vars.DOMAIN_NAME }}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning ::Missing AWS_TF_DEPLOY_ROLE_ARN, TF_STATE_BUCKET secret, or DOMAIN_NAME repository variable. Skipping infrastructure deployment."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure AWS Credentials (OIDC)
+        if: steps.check-config.outputs.configured == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_TF_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-west-2' }}
+
+      - name: Setup Terraform
+        if: steps.check-config.outputs.configured == 'true'
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.0
+
+      - name: Initialize Terraform Remote State
+        if: steps.check-config.outputs.configured == 'true'
+        working-directory: terraform
+        run: |
+          APP_NAME="${{ vars.APP_NAME || 'consulting-web' }}"
+          AWS_REGION="${{ vars.AWS_REGION || 'us-west-2' }}"
+          LOCK_TABLE="${{ secrets.TF_LOCK_TABLE || format('{0}-tf-lock', vars.APP_NAME || 'consulting-web') }}"
+          terraform init \
+            -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}" \
+            -backend-config="dynamodb_table=${LOCK_TABLE}" \
+            -backend-config="region=${AWS_REGION}" \
+            -backend-config="key=prod/terraform.tfstate" \
+            -backend-config="encrypt=true"
+
+      - name: Terraform Plan & Apply
+        if: steps.check-config.outputs.configured == 'true'
+        working-directory: terraform
+        env:
+          TF_VAR_aws_region: ${{ vars.AWS_REGION || 'us-west-2' }}
+          TF_VAR_app_name: ${{ vars.APP_NAME || 'consulting-web' }}
+          TF_VAR_project_name: ${{ vars.PROJECT_NAME || vars.APP_NAME || 'consulting-web' }}
+          TF_VAR_role_prefix: ${{ vars.ROLE_PREFIX || 'ConsultingWeb' }}
+          TF_VAR_domain_name: ${{ vars.DOMAIN_NAME }}
+          TF_VAR_github_repo: ${{ github.repository }}
+          TF_VAR_email_transport: ${{ vars.EMAIL_TRANSPORT || 'ses' }}
+        run: |
+          terraform plan -out=tfplan
+          terraform apply -auto-approve tfplan

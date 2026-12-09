@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B111B"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#1E2D42" stroke-width="2"/>
+  <!-- Swept-wing flight vector inspired by B-52 silhouette -->
+  <path d="M32 10L53 42L44 45L32 27L20 45L11 42L32 10Z" fill="#38BDF8"/>
+  <path d="M32 29L41 48L32 44L23 48L32 29Z" fill="#F59E0B"/>
+  <circle cx="32" cy="14" r="2.2" fill="#F8FAFC"/>
+</svg>

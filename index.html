@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StratoVector 52 | Infrastructure, Platform &amp; Cloud Engineering Consulting</title>
+  <meta name="description" content="Project-based cloud infrastructure, platform engineering, CI/CD, Terraform IaC, internal PKI/CA, and observability engineering led by James Nolan—former USAF B-52 Aircraft Commander, CTO, and principal SRE/SysDE." />
+  <meta property="og:title" content="StratoVector 52 — Mission-Grade Infrastructure &amp; Platform Consulting" />
+  <meta property="og:description" content="Turnkey cloud platforms for your application—plus bespoke surgical engagements like credential rotation, internal CAs, and lowering MTTD/MTTR at the process and immutable layer." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="StratoVector 52 Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#0F1726" stroke="#22344D" stroke-width="1.5"/>
+          <path d="M20 6L34 27L28 29L20 17L12 29L6 27L20 6Z" fill="#38BDF8"/>
+          <path d="M20 19L26 32L20 29.2L14 32L20 19Z" fill="#F59E0B"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-prefix" data-brand-prefix>STRATO</span>
+          <span class="brand-name" data-brand-main>Vector 52</span>
+          <span class="brand-sub" data-brand-tagline>Platform &amp; Cloud Systems</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#build-chain">Build Chain</a>
+        <a href="#blueprints">Reference Stack</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#principal">Track Record</a>
+        <a href="#contact" class="btn btn-sm btn-primary">Scope a Project</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#build-chain">Build Chain</a>
+      <a href="#blueprints">Reference Stack</a>
+      <a href="#engagements">Project Engagements</a>
+      <a href="#principal">Track Record &amp; Patents</a>
+      <a href="#contact" class="btn btn-primary">Scope a Project</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="grid-overlay"></div>
+        <div class="glow glow-blue"></div>
+        <div class="glow glow-amber"></div>
+        <!-- Subtle aerospace horizon / flight vector graphic -->
+        <svg class="horizon-svg" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="none">
+          <path d="M0 320 Q 600 180 1200 320" stroke="url(#horizonGrad)" stroke-width="1.2" stroke-dasharray="6 6"/>
+          <path d="M0 360 Q 600 250 1200 360" stroke="rgba(56,189,248,0.14)" stroke-width="1"/>
+          <line x1="600" y1="60" x2="600" y2="390" stroke="rgba(245,158,11,0.12)" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="600" cy="250" r="110" stroke="rgba(56,189,248,0.1)" stroke-width="1"/>
+          <circle cx="600" cy="250" r="185" stroke="rgba(56,189,248,0.06)" stroke-width="1"/>
+          <defs>
+            <linearGradient id="horizonGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="rgba(56,189,248,0)" />
+              <stop offset="0.5" stop-color="rgba(56,189,248,0.45)" />
+              <stop offset="1" stop-color="rgba(245,158,11,0)" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>By-the-Project Infrastructure &amp; Platform Consulting</span>
+          </div>
+          <h1>
+            Heavy-lift cloud platforms.<br />
+            <span class="text-gradient">Engineered to fly on day one.</span>
+          </h1>
+          <p class="hero-lead">
+            Your application is the payload—we engineer the aircraft, runway, and telemetry that keep it airborne.
+            <strong data-brand-name>StratoVector 52</strong> delivers turnkey cloud platforms (Terraform IaC, passwordless
+            CI/CD, hardened containers) for <em>your</em> application, or drops in for surgical one-off missions:
+            rotating legacy credentials, standing up an internal CA, or cutting incident detection and mitigation times
+            at the process and immutable layer—without bolting on &ldquo;magic&rdquo; SRE tool bloat.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              Build Your Mission Brief
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#blueprints" class="btn btn-secondary btn-lg">
+              Inspect Reference Stack
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-chip">
+              <span class="mono-label">FOUNDER</span>
+              <span>James Nolan &middot; Principal Architect</span>
+            </div>
+            <div class="meta-chip">
+              <span class="mono-label">HERITAGE</span>
+              <span>USAF B-52 Aircraft Commander &rarr; Cloud / SRE Leader</span>
+            </div>
+            <div class="meta-chip">
+              <span class="mono-label">MODEL</span>
+              <span>Fixed-Scope Projects &middot; Full Ownership Handoff</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flight Instrument / Platform Status Card -->
+        <aside class="telemetry-card" aria-label="Platform Delivery Telemetry">
+          <div class="telemetry-header">
+            <span class="mono-tag">FLIGHTLINE // PRODUCTION STACK</span>
+            <span class="status-pill"><span class="status-dot"></span>MULTI-AZ READY</span>
+          </div>
+
+          <div class="stack-layers">
+            <div class="stack-layer">
+              <div class="layer-badge">01</div>
+              <div class="layer-info">
+                <strong>Your Application Payload</strong>
+                <span>Any Workload &middot; Stateless Auth &middot; Health Probes &middot; Clean Runtime</span>
+              </div>
+              <span class="layer-check">PORTABLE</span>
+            </div>
+            <div class="stack-layer">
+              <div class="layer-badge">02</div>
+              <div class="layer-info">
+                <strong>Immutable Containers &amp; DevEx</strong>
+                <span>Multi-Stage Alpine &middot; Non-Root UID &middot; Zero Host Drift</span>
+              </div>
+              <span class="layer-check">ISOLATED</span>
+            </div>
+            <div class="stack-layer">
+              <div class="layer-badge">03</div>
+              <div class="layer-info">
+                <strong>Decoupled CI/CD + OIDC</strong>
+                <span>GitHub Actions / GitLab &middot; Auto-Rollback &middot; Smoke Probes</span>
+              </div>
+              <span class="layer-check">AUTOMATED</span>
+            </div>
+            <div class="stack-layer">
+              <div class="layer-badge">04</div>
+              <div class="layer-info">
+                <strong>Terraform IaC Foundation</strong>
+                <span>AWS ECS / EKS &middot; Azure Gov &middot; Remote State + Locks</span>
+              </div>
+              <span class="layer-check">CODIFIED</span>
+            </div>
+            <div class="stack-layer">
+              <div class="layer-badge">05</div>
+              <div class="layer-info">
+                <strong>PKI, Credentials &amp; Observability</strong>
+                <span>Internal CA &middot; Legacy Rotation &middot; Lower MTTD / MTTR</span>
+              </div>
+              <span class="layer-check">HARDENED</span>
+            </div>
+          </div>
+
+          <div class="telemetry-footer">
+            <div>
+              <span class="mono-label">DEPLOYMENT STRATEGY</span>
+              <span class="mono-value">Rolling 100% Min / Circuit Breaker</span>
+            </div>
+            <div>
+              <span class="mono-label">HANDOFF</span>
+              <span class="mono-value">100% Yours (Code + IaC + Runbooks)</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Proof & Pedigree Strip -->
+    <section class="proof-strip" aria-label="Career Pedigree and Impact Metrics">
+      <div class="container">
+        <div class="pedigree-row">
+          <span class="pedigree-label">BATTLE-TESTED ACROSS</span>
+          <div class="pedigree-logos">
+            <span>Amazon (AWS)</span>
+            <span>IBM watsonx.ai</span>
+            <span>Microsoft Cloud+AI</span>
+            <span>Rebellion Defense</span>
+            <span>Hyliion</span>
+            <span>Novetta</span>
+            <span>U.S. Air Force</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value" data-count="40" data-suffix="+">40+</div>
+            <div class="metric-label">AWS Regions &amp; K8s Clusters</div>
+            <p class="metric-note">Led global load balancer &amp; multi-cloud platform engineering at Amazon and IBM.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" data-prefix="$" data-count="55" data-suffix="M+">$55M+</div>
+            <div class="metric-label">Mission Contracts Protected</div>
+            <p class="metric-note">Saved $30M program at Novetta &amp; protected $25M Navy IL5 contract at Rebellion Defense.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" data-count="80" data-suffix="K+">80K+</div>
+            <div class="metric-label">Images Signed in 2 Hours</div>
+            <p class="metric-note">Go automation eliminating 80 hours of manual release toil every cycle.</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value" data-count="3" data-suffix=" U.S.">3 U.S.</div>
+            <div class="metric-label">Granted Patents</div>
+            <p class="metric-note">Hybrid cloud boundary security (Microsoft) &amp; automated workload simulation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Build-Chain Focus Explorer -->
+    <section class="section" id="build-chain">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">PRECISION INTERVENTION</span>
+          <h2>Focus on whichever link in your build chain needs work most.</h2>
+          <p class="section-subtitle">
+            Most small and midsized companies don&rsquo;t need a bloated six-month consulting army. You need a principal
+            engineer who has seen the whole stack at planetary scale—and can either build the full runway end-to-end or
+            surgically modernize the single layer slowing your releases down.
+          </p>
+        </div>
+
+        <!-- Interactive Pipeline Selector -->
+        <div class="pipeline-nav" role="tablist" aria-label="Build Chain Stages">
+          <button class="pipeline-node active" role="tab" aria-selected="true" data-stage="full">
+            <span class="node-index">ALL</span>
+            <span class="node-title">Turnkey Platform</span>
+            <span class="node-sub">Built for Your App</span>
+          </button>
+          <button class="pipeline-node" role="tab" aria-selected="false" data-stage="containers">
+            <span class="node-index">01</span>
+            <span class="node-title">Immutable Runtime</span>
+            <span class="node-sub">Docker &amp; DevEx</span>
+          </button>
+          <button class="pipeline-node" role="tab" aria-selected="false" data-stage="cicd">
+            <span class="node-index">02</span>
+            <span class="node-title">CI/CD Automation</span>
+            <span class="node-sub">OIDC &amp; Rollbacks</span>
+          </button>
+          <button class="pipeline-node" role="tab" aria-selected="false" data-stage="iac">
+            <span class="node-index">03</span>
+            <span class="node-title">Cloud &amp; IaC</span>
+            <span class="node-sub">Terraform / AWS / K8s</span>
+          </button>
+          <button class="pipeline-node" role="tab" aria-selected="false" data-stage="security">
+            <span class="node-index">04</span>
+            <span class="node-title">IAM, PKI &amp; CA</span>
+            <span class="node-sub">Creds &amp; Trust</span>
+          </button>
+          <button class="pipeline-node" role="tab" aria-selected="false" data-stage="observability">
+            <span class="node-index">05</span>
+            <span class="node-title">Observability</span>
+            <span class="node-sub">MTTD &amp; MTTR</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Stage Detail Panel -->
+        <div class="stage-panel" id="stagePanel" role="tabpanel">
+          <!-- Populated dynamically via js/main.js with rich default HTML fallback -->
+          <div class="stage-panel-grid">
+            <div class="stage-main">
+              <div class="stage-badge-row">
+                <span class="mono-tag" id="stageTag">TURNKEY CLOUD DELIVERY FOR YOUR APP</span>
+                <span class="timeline-pill" id="stageDuration">Typical Project: 4&ndash;8 Weeks</span>
+              </div>
+              <h3 id="stageTitle">Complete 0-to-1 Production Platform for Your Application</h3>
+              <p id="stageSummary" class="stage-summary">
+                Whatever application your engineers are shipping, the workload is yours—we deliver the repeatable,
+                hardened cloud platform underneath it: immutable containers, decoupled OIDC CI/CD, containerized
+                Terraform IaC, automated TLS/DNS, and deterministic post-deploy verification.
+              </p>
+
+              <div class="deliverables-box">
+                <h4>What Gets Delivered</h4>
+                <ul class="check-list" id="stageDeliverables">
+                  <li>Zero-host-dependency Docker + Makefile local developer workflow wrapping your app</li>
+                  <li>Decoupled GitHub Actions or GitLab CI/CD with passwordless OIDC cloud roles</li>
+                  <li>Containerized Terraform IaC with encrypted remote state, multi-AZ HA, and TLS 1.3</li>
+                  <li>Secrets Manager &amp; SSM config decoupling with automated rollback circuit breakers</li>
+                  <li>Synthetic smoke tests, architecture runbooks, and 100% repository ownership handoff</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="stage-proof">
+              <div class="proof-block">
+                <span class="mono-label">PROVEN ENTERPRISE PRECEDENT</span>
+                <p id="stagePrecedent">
+                  Built cloud engineering from scratch at Hyliion (7-person team, 5M-connection architecture), led
+                  global AWS migrations across 40+ regions at Amazon, operated 40+ Kubernetes clusters at IBM, and
+                  delivered greenfield federal cloud infrastructure at Microsoft and Rebellion Defense.
+                </p>
+              </div>
+              <div class="proof-block">
+                <span class="mono-label">LIVE REFERENCE PROOF</span>
+                <p id="stageBlueprint">
+                  Demonstrated directly in the unified automated infrastructure stack below—the exact Terraform, Docker,
+                  and OIDC CI/CD runway that builds and deploys this website itself.
+                </p>
+              </div>
+              <a href="#contact" class="btn btn-primary stage-cta" id="stageCta" data-preselect="Turnkey Cloud Platform for Your App">
+                Scope This Engagement &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reference Automated Infrastructure Stack -->
+    <section class="section section-alt" id="blueprints">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">AUTOMATED INFRASTRUCTURE BLUEPRINT</span>
+          <h2>One Repeatable Stack. Any Application Payload.</h2>
+          <p class="section-subtitle">
+            We don&rsquo;t sell proprietary frameworks or pitch one-size-fits-all application templates. Your product is
+            your business—our job is the <strong>automated cloud runway underneath it</strong>: immutable containers,
+            containerized Terraform IaC, decoupled passwordless CI/CD, strict network boundaries, and deterministic
+            rollbacks.
+          </p>
+        </div>
+
+        <div class="blueprints-stack">
+          <article class="blueprint-card" data-blueprint="infra-stack">
+            <div class="blueprint-header">
+              <div>
+                <div class="blueprint-meta">
+                  <span class="mono-tag">REFERENCE STACK // AUTOMATED CLOUD INFRASTRUCTURE</span>
+                  <span class="pill">AWS ECS Fargate / EKS</span>
+                  <span class="pill">Containerized Terraform</span>
+                  <span class="pill">GitHub Actions OIDC</span>
+                </div>
+                <h3>Turnkey Multi-AZ Cloud &amp; Delivery Architecture</h3>
+                <p class="blueprint-lead">
+                  Every layer from developer workstation to production TLS termination is codified, versioned, and
+                  repeatable—with zero static cloud credentials and zero manual click-ops.
+                </p>
+
+                <!-- Dogfooding Callout + GitHub Repo Link -->
+                <div class="dogfood-banner">
+                  <div class="dogfood-copy">
+                    <span class="mono-label">BUILT ON THIS EXACT STACK</span>
+                    <span>
+                      The website you&rsquo;re viewing right now is built and deployed using this exact automated
+                      infrastructure blueprint—inspect the live Terraform, Docker, and GitHub Actions workflows directly.
+                    </span>
+                  </div>
+                  <a href="https://github.com/bigjimnolan/stratovector52-web" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm dogfood-btn" data-repo-link>
+                    View Stack on GitHub &#8599;
+                  </a>
+                </div>
+              </div>
+
+              <div class="blueprint-stats">
+                <div class="mini-stat">
+                  <strong>Multi-AZ</strong>
+                  <span>HA Fargate / K8s</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>0 Keys</strong>
+                  <span>OIDC Cloud Auth</span>
+                </div>
+                <div class="mini-stat">
+                  <strong>100% IaC</strong>
+                  <span>Locked Remote State</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bp-tabs" role="tablist" aria-label="Automated Infrastructure Details">
+              <button class="bp-tab active" data-tab="arch" role="tab" aria-selected="true">Cloud Topology</button>
+              <button class="bp-tab" data-tab="cicd" role="tab" aria-selected="false">Decoupled CI/CD &amp; OIDC</button>
+              <button class="bp-tab" data-tab="iac" role="tab" aria-selected="false">Containerized IaC &amp; DevEx</button>
+              <button class="bp-tab" data-tab="sec" role="tab" aria-selected="false">Security &amp; Day-2 Scale</button>
+            </div>
+
+            <div class="bp-panes">
+              <!-- Tab 1: Cloud Topology -->
+              <div class="bp-pane active" data-pane="arch">
+                <div class="bp-pane-grid">
+                  <div class="arch-diagram-wrap">
+                    <svg class="arch-svg" viewBox="0 0 680 320" fill="none" role="img" aria-label="Workload-Agnostic AWS Multi-AZ Automated Infrastructure Topology">
+                      <!-- VPC Frame -->
+                      <rect x="14" y="54" width="468" height="252" rx="12" fill="#0B1220" stroke="#253954" stroke-width="1.5" stroke-dasharray="5 4"/>
+                      <text x="28" y="76" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="11">DEDICATED AWS VPC (10.0.0.0/16) &middot; MULTI-AZ</text>
+
+                      <!-- Internet / Route 53 + ACM -->
+                      <rect x="136" y="6" width="224" height="34" rx="8" fill="#132238" stroke="#38BDF8" stroke-width="1.2"/>
+                      <text x="248" y="27" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Route 53 DNS + ACM Wildcard TLS 1.3</text>
+                      <line x1="248" y1="40" x2="248" y2="92" stroke="#38BDF8" stroke-width="1.5"/>
+                      <polygon points="243,88 253,88 248,96" fill="#38BDF8"/>
+
+                      <!-- ALB -->
+                      <rect x="128" y="96" width="240" height="44" rx="8" fill="#162842" stroke="#F59E0B" stroke-width="1.4"/>
+                      <text x="248" y="116" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" font-weight="600">Application Load Balancer (ALB)</text>
+                      <text x="248" y="131" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="9.5">HTTP 80 &rarr; 301 HTTPS 443 | /healthz</text>
+
+                      <!-- Lines to AZs -->
+                      <path d="M200 140 L142 182" stroke="#38BDF8" stroke-width="1.4"/>
+                      <path d="M296 140 L354 182" stroke="#38BDF8" stroke-width="1.4"/>
+
+                      <!-- SG Lock Label -->
+                      <rect x="152" y="151" width="192" height="20" rx="10" fill="#0F1D30" stroke="#2D4A6E"/>
+                      <text x="248" y="164" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">SG: App Port ONLY from ALB SG</text>
+
+                      <!-- AZ 1 -->
+                      <rect x="34" y="182" width="198" height="104" rx="10" fill="#101B2E" stroke="#2B4366"/>
+                      <text x="48" y="201" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10">AZ-A &middot; ECS Fargate / K8s</text>
+                      <text x="48" y="222" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Your Application Replica #1</text>
+                      <text x="48" y="241" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">&bull; Immutable Non-Root Container</text>
+                      <text x="48" y="257" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">&bull; Runtime Env + Secret Injection</text>
+                      <text x="48" y="273" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">&bull; Scan-on-Push Amazon ECR</text>
+
+                      <!-- AZ 2 -->
+                      <rect x="264" y="182" width="198" height="104" rx="10" fill="#101B2E" stroke="#2B4366"/>
+                      <text x="278" y="201" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10">AZ-B &middot; ECS Fargate / K8s</text>
+                      <text x="278" y="222" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Your Application Replica #2</text>
+                      <text x="278" y="241" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">&bull; Auto-Rollback Circuit Breaker</text>
+                      <text x="278" y="257" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">&bull; Zero-Downtime Rolling Deploy</text>
+                      <text x="278" y="273" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">&bull; Synthetic Post-Deploy Probes</text>
+
+                      <!-- AWS Platform Services Column -->
+                      <line x1="462" y1="210" x2="506" y2="122" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                      <line x1="462" y1="234" x2="506" y2="196" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+                      <line x1="462" y1="258" x2="506" y2="266" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                      <rect x="506" y="92" width="160" height="58" rx="8" fill="#111C2D" stroke="#334155"/>
+                      <text x="520" y="114" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10">SECRETS MANAGER</text>
+                      <text x="520" y="132" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10.5">Encrypted Runtime Secrets</text>
+
+                      <rect x="506" y="166" width="160" height="58" rx="8" fill="#111C2D" stroke="#334155"/>
+                      <text x="520" y="188" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10">SSM PARAM STORE</text>
+                      <text x="520" y="206" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10.5">Live Config Without Rebuilds</text>
+
+                      <rect x="506" y="240" width="160" height="58" rx="8" fill="#111C2D" stroke="#334155"/>
+                      <text x="520" y="262" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10">OBSERVABILITY</text>
+                      <text x="520" y="280" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10.5">CloudWatch / Extant Stack</text>
+                    </svg>
+                  </div>
+                  <div class="bp-copy">
+                    <h4>Pragmatic High Availability Without Enterprise Bloat</h4>
+                    <p>
+                      Small and midsized teams routinely get burned in one of two ways: overbuilding expensive, fragile
+                      clusters too early, or cutting corners on networking, secrets, and rollbacks. This topology gives
+                      <strong>any containerized service</strong> multi-AZ high availability, strict Security Group
+                      isolation, automated TLS 1.3, and zero idle server patching.
+                    </p>
+                    <ul class="compact-list">
+                      <li><strong>Workload-Agnostic Compute:</strong> Drop in Node, Go, Python, Rust, Java, or static web containers without changing the runway.</li>
+                      <li><strong>Config &amp; Secret Decoupling:</strong> Runtime settings live in SSM Parameter Store and keys in Secrets Manager—never baked into images.</li>
+                      <li><strong>Deterministic Health &amp; Rollback:</strong> Dedicated <code>/healthz</code> &amp; <code>/readyz</code> probes wired directly into deployment circuit breakers.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: Decoupled CI/CD & OIDC -->
+              <div class="bp-pane" data-pane="cicd">
+                <div class="two-col-detail">
+                  <div>
+                    <h4>Path-Filtered GitHub Actions / GitLab Pipelines</h4>
+                    <ul class="check-list">
+                      <li><strong><code>ci.yml</code> (PR Quality Gate):</strong> Parallel build/lint verification, <code>terraform fmt</code> &amp; <code>validate</code>, and Docker Buildx dry-run checks before any merge.</li>
+                      <li><strong><code>deploy-infra.yml</code> (IaC Pipeline):</strong> Scoped exclusively to <code>terraform/**</code> and config changes—infrastructure updates never needlessly rebuild app containers.</li>
+                      <li><strong><code>deploy-app.yml</code> (Immutable App CD):</strong> Builds SHA-tagged images, pushes to scan-on-push ECR, rolls out zero-downtime updates, and executes post-deploy synthetic assertions against live HTTPS endpoints.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Passwordless OIDC &amp; Least-Privilege Roles</h4>
+                    <ul class="check-list">
+                      <li><strong>Zero Long-Lived AWS Keys:</strong> Native OpenID Connect federation (<code>token.actions.githubusercontent.com</code>) issues short-lived STS tokens per job.</li>
+                      <li><strong>Split Blast-Radius Roles:</strong> Application deploys assume a tightly scoped ECR/ECS role (<code>GitHubActionsECRDeployRole</code>), completely separated from infrastructure provisioning (<code>GitHubActionsTFDeployRole</code>).</li>
+                      <li><strong>Self-Healing Releases:</strong> Deployment circuit breakers automatically revert to the last known-good task revision if target health checks fail.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Containerized IaC & DevEx -->
+              <div class="bp-pane" data-pane="iac">
+                <div class="two-col-detail">
+                  <div>
+                    <h4>Zero-Host-Dependency Developer Workflow</h4>
+                    <ul class="check-list">
+                      <li><strong>Single-Command Local Parity:</strong> Standardized <code>Makefile</code> targets (<code>make build</code>, <code>make run</code>, <code>make logs</code>, <code>make smoke-test</code>) run identically on every engineer&rsquo;s laptop and CI runner.</li>
+                      <li><strong>Containerized Terraform Execution:</strong> Running <code>hashicorp/terraform</code> inside Docker via <code>make tf-plan</code> and <code>make tf-apply</code> eliminates local binary version drift.</li>
+                      <li><strong>Automated Lifecycle Policies:</strong> ECR lifecycle rules expire untagged layers and retain bounded tagged history to keep storage costs flat.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Hardened Remote State &amp; Bootstrap</h4>
+                    <ul class="check-list">
+                      <li><strong>Encrypted Remote State:</strong> <code>make tf-bootstrap</code> provisions an AES-256 encrypted, versioned S3 state bucket with all public access blocked.</li>
+                      <li><strong>Zero-Cost Concurrency Locking:</strong> Pay-per-request DynamoDB lock table prevents simultaneous Terraform runs from corrupting production state ($0 idle cost).</li>
+                      <li><strong>Clean Teardown &amp; Ephemeral Envs:</strong> Spin up matching staging or preview environments—and tear them down cleanly with <code>make tf-destroy</code>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 4: Security & Day-2 Scale -->
+              <div class="bp-pane" data-pane="sec">
+                <div class="two-col-detail">
+                  <div>
+                    <h4>Defense-in-Depth Built Into the Baseline</h4>
+                    <ul class="check-list">
+                      <li><strong>Strict Perimeter Isolation:</strong> Application containers accept traffic <em>exclusively</em> from the ALB Security Group; HTTP 80 permanently redirects (301) to TLS 1.3 HTTPS.</li>
+                      <li><strong>Non-Root Immutable Images:</strong> Multi-stage Alpine Dockerfiles drop root privileges, strip build toolchains, and scan every pushed digest in ECR.</li>
+                      <li><strong>Hand-Vetted Trust Boundaries:</strong> IAM policies, OIDC subject constraints, internal CA/PKI setups, and secret rotation paths are deliberately engineered and audited—never rubber-stamped.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Clear Upgrade Path When You Scale</h4>
+                    <p class="detail-note">
+                      Start lean without painting yourself into a corner. Because the entire cloud spine is codified in
+                      modular Terraform, adding an <strong>internal CA / mTLS</strong>, <strong>AWS WAF v2</strong>,
+                      <strong>distributed Redis caching</strong>, <strong>multi-region active-active routing</strong>,
+                      or <strong>OpenTelemetry instrumentation</strong> into your existing observability stack is an
+                      incremental pull request—not a rewrite.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project-Based Engagement Packages -->
+    <section class="section" id="engagements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">BY-THE-PROJECT CONSULTING</span>
+          <h2>Clear scope. Fixed milestones. Zero vendor lock-in.</h2>
+          <p class="section-subtitle">
+            Every engagement is structured around concrete deliverables—clean repositories, codified infrastructure,
+            automated tests, and clear runbooks—so your team owns the aircraft long after handoff.
+          </p>
+        </div>
+
+        <div class="engagements-grid">
+          <div class="engagement-card featured">
+            <div class="featured-ribbon">TURNKEY FOR YOUR APP</div>
+            <div class="eng-top">
+              <span class="mono-tag">MISSION 01</span>
+              <span class="eng-duration">4&ndash;8 Weeks</span>
+            </div>
+            <h3>Turnkey Cloud Platform for Your Application</h3>
+            <p>
+              Bring your application—or build alongside us—and leave with a complete, repeatable cloud delivery engine:
+              immutable Docker runtime, multi-AZ Terraform IaC, passwordless OIDC CI/CD, TLS/DNS, and smoke probes.
+            </p>
+            <ul class="check-list">
+              <li>Zero-host-dependency Docker + Make developer workflow</li>
+              <li>Multi-AZ AWS ECS/EKS or Azure Terraform with state locking</li>
+              <li>Decoupled app &amp; infra pipelines with circuit-breaker rollbacks</li>
+              <li>Clean documentation &amp; 100% ownership handoff to your team</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-full" data-preselect="Turnkey Cloud Platform for Your App">
+              Build Your Platform Runway
+            </a>
+          </div>
+
+          <div class="engagement-card">
+            <div class="eng-top">
+              <span class="mono-tag">MISSION 02</span>
+              <span class="eng-duration">1&ndash;4 Weeks</span>
+            </div>
+            <h3>Bespoke One-Off Infrastructure Missions</h3>
+            <p>
+              High-leverage surgical fixes for gnarly operational debt that your product engineers don&rsquo;t have time
+              to untangle—scoped cleanly, executed safely, and verified with zero customer impact.
+            </p>
+            <ul class="check-list">
+              <li>Rotating legacy passwords &amp; eliminating static IAM key sprawl</li>
+              <li>Standing up an internal CA, mTLS &amp; automated cert rotation</li>
+              <li>Importing click-ops cloud resources into clean Terraform state</li>
+              <li>Hardening Kubernetes clusters &amp; GovCloud / IL5 compliance evidence</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-full" data-preselect="Bespoke Infrastructure Mission (Creds / CA / IaC)">
+              Scope a Surgical Fix
+            </a>
+          </div>
+
+          <div class="engagement-card">
+            <div class="eng-top">
+              <span class="mono-tag">MISSION 03</span>
+              <span class="eng-duration">2&ndash;6 Weeks</span>
+            </div>
+            <h3>Observability, Process &amp; Incident Velocity</h3>
+            <p>
+              Lower Mean Time to Detection (MTTD) and Mean Time to Mitigation (MTTR) by tuning the observability tools
+              you <em>already</em> pay for—fixing root causes at the process and immutable infrastructure layer instead
+              of bolting on &ldquo;magic&rdquo; SRE tool sprawl.
+            </p>
+            <ul class="check-list">
+              <li>Signal-over-noise alert tuning on your extant observability stack</li>
+              <li>Immutable deployment &amp; rollback hygiene to slash mitigation time</li>
+              <li>Runbook, SLO &amp; incident-response process refinement</li>
+              <li>Load-testing &amp; bottleneck removal before scale events</li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-full" data-preselect="Observability & Incident Velocity (MTTD/MTTR)">
+              Cut MTTD &amp; MTTR
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principal / B-52 to Cloud Narrative & Career Timeline -->
+    <section class="section section-alt" id="principal">
+      <div class="container">
+        <div class="principal-grid">
+          <div class="principal-story">
+            <span class="section-eyebrow">PRINCIPAL ARCHITECT</span>
+            <h2>From B-52 Stratofortress Command to Planetary-Scale Cloud Systems.</h2>
+            <p>
+              I&rsquo;m <strong>James Nolan</strong>—an engineering and infrastructure leader based in the Seattle area
+              with 20+ years across military aviation, venture startups, defense tech, and hyperscale cloud.
+            </p>
+            <p>
+              Flying <strong>1,100+ hours as a B-52 Aircraft Commander</strong> teaches an unforgiving truth: complex
+              machines don&rsquo;t stay airborne on heroics. They fly safely because of redundant architecture, ruthless
+              pre-flight checklists, clear telemetry, and calm execution when the unexpected happens.
+            </p>
+            <p>
+              I bring that exact engineering philosophy to modern software organizations—whether I&rsquo;m leading global
+              AWS migrations at Amazon, automating 80,000+ container signatures at IBM, hardening defense Kubernetes
+              clusters for IL5 compliance, or helping an ambitious 15-person company ship like a 200-person engineering org.
+            </p>
+
+            <div class="credentials-grid">
+              <div class="cred-card">
+                <span class="mono-label">MILITARY LEADERSHIP</span>
+                <strong>USAF Major (Ret.) &middot; 12+ Yrs Active Duty</strong>
+                <p>B-52 Aircraft Commander &middot; Flight Commander (Special Forces support) &middot; U.S. Assistant Air Attach&eacute; to Pakistan &middot; Bronze Star &amp; Meritorious Service Medal.</p>
+              </div>
+              <div class="cred-card">
+                <span class="mono-label">EDUCATION &amp; EXECUTIVE ROLES</span>
+                <strong>U.S. Air Force Academy (B.S., 1999)</strong>
+                <p>Former Startup CTO (uRide) &middot; Built engineering teams from 0-to-1 &middot; Defense Language Institute &middot; Squadron Officer School Top-Third Graduate.</p>
+              </div>
+            </div>
+
+            <!-- Patents Box -->
+            <div class="patents-box">
+              <div class="patents-header">
+                <span class="mono-tag">INVENTORSHIP // 3 U.S. PATENTS</span>
+              </div>
+              <ul class="patent-list">
+                <li>
+                  <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11632352" target="_blank" rel="noopener noreferrer">
+                    <span class="patent-num">US-11632352-B2</span>
+                    <span class="patent-title">Fulfillment of Requests Stored on a Message Queue</span>
+                    <span class="patent-desc">Inside-out boundary communication reducing hybrid cloud/on-prem attack surface (Issued 2023).</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10296397" target="_blank" rel="noopener noreferrer">
+                    <span class="patent-num">US-10,296,397</span>
+                    <span class="patent-title">Automated Workload Analysis &amp; Simulation Process</span>
+                    <span class="patent-desc">Cloud performance benchmarking and million-user workload modeling (Issued 2019).</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10048989" target="_blank" rel="noopener noreferrer">
+                    <span class="patent-num">US-10,048,989</span>
+                    <span class="patent-title">Automated Workload Analysis &amp; Simulation Process</span>
+                    <span class="patent-desc">Foundational cloud scalability simulation methodology (Issued 2018).</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Career Flight Log -->
+          <div class="flight-log">
+            <div class="flight-log-header">
+              <span class="mono-tag">MISSION LOG // CAREER TRACK RECORD</span>
+              <div class="log-filters" role="group" aria-label="Filter Career Experience">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="cloud">Hyperscale &amp; SRE</button>
+                <button class="filter-chip" data-filter="startup">0-to-1 &amp; Startup</button>
+                <button class="filter-chip" data-filter="defense">Defense &amp; USAF</button>
+              </div>
+            </div>
+
+            <div class="timeline" id="careerTimeline">
+              <div class="timeline-item" data-tags="cloud">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">Amazon</span>
+                  <span class="tl-dates">2024 &ndash; 2026</span>
+                </div>
+                <div class="tl-role">Systems Development Engineer (SysDE)</div>
+                <p>Directed 9-month IAM migration securing 2,000+ credentials across 6 teams &amp; 40+ accounts at 3x peer velocity. Led load balancer migration across 40+ global AWS regions with zero customer impact.</p>
+              </div>
+
+              <div class="timeline-item" data-tags="cloud">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">IBM</span>
+                  <span class="tl-dates">2023 &ndash; 2024</span>
+                </div>
+                <div class="tl-role">Tech Lead &amp; Senior SRE &middot; watsonx.ai</div>
+                <p>Supported 40+ Kubernetes clusters. Co-built Go automation signing 80,000+ container images in 2 hours (saving 80 hrs/cycle) and cut multi-account AWS cert rotations from 2 weeks to minutes with Terraform.</p>
+              </div>
+
+              <div class="timeline-item" data-tags="cloud defense">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">Rebellion Defense</span>
+                  <span class="tl-dates">2021 &ndash; 2023</span>
+                </div>
+                <div class="tl-role">Staff Site Reliability Engineer</div>
+                <p>Protected a $25M U.S. Navy contract through automated IL5 compliance workflows. Built the company&rsquo;s first NSA-hardened production Kubernetes cluster and automated Terraform + GitLab EKS deployments.</p>
+              </div>
+
+              <div class="timeline-item" data-tags="cloud defense">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">Microsoft</span>
+                  <span class="tl-dates">2018 &ndash; 2021</span>
+                </div>
+                <div class="tl-role">Senior SRE &middot; Cloud+AI, MSRC &amp; Teams</div>
+                <p>Deployed greenfield CA/RA trust infrastructure supporting a $10B government cloud contract. Co-invented patented ADCS microservice connector, cutting deployment toil 70% and enabling zero-SLO-impact K8s migration.</p>
+              </div>
+
+              <div class="timeline-item" data-tags="startup cloud">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">Hyliion</span>
+                  <span class="tl-dates">2016 &ndash; 2018</span>
+                </div>
+                <div class="tl-role">Lead Systemware Developer</div>
+                <p>Built cloud engineering from scratch (7-person team). Architected connected-vehicle infrastructure for 5M simultaneous connections, load-tested 50,000 IoT edge devices, and built OpenSSL PKI + anomaly detection.</p>
+              </div>
+
+              <div class="timeline-item" data-tags="startup">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">Krystallize &amp; uRide</span>
+                  <span class="tl-dates">2013 &ndash; 2016</span>
+                </div>
+                <div class="tl-role">CTO (uRide) &middot; Middleware/UI Tech Lead (Krystallize)</div>
+                <p>Scaled legacy SaaS from thousands to millions of concurrent users (2 U.S. patents); as CTO at uRide, delivered 3 customer apps, 1 driver app, and a DR-ready full-stack web platform.</p>
+              </div>
+
+              <div class="timeline-item" data-tags="defense">
+                <div class="tl-dot"></div>
+                <div class="tl-meta">
+                  <span class="tl-company">Novetta &amp; U.S. Air Force</span>
+                  <span class="tl-dates">1999 &ndash; 2013</span>
+                </div>
+                <div class="tl-role">Tech Lead (Novetta) &middot; Major / B-52 Aircraft Commander (USAF)</div>
+                <p>Saved $30M national-security big-data contract (20B+ docs across 100 servers, &lt;4s queries). Previously logged 1,100+ B-52 flight hours, commanded Special Forces air support, and served as Assistant Air Attach&eacute;.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Mission Brief Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-shell">
+          <div class="contact-intro">
+            <span class="section-eyebrow">START A CONVERSATION</span>
+            <h2>Ready to take your platform to flight altitude?</h2>
+            <p>
+              Tell us where your build chain hurts—or what you want to launch next. Submit the brief directly here and
+              our lightweight backend forwards your request straight to our team so we can hit the ground running on a
+              30-minute scoping call.
+            </p>
+
+            <div class="direct-channels">
+              <div class="channel-item">
+                <span class="mono-label">LOCATION</span>
+                <span>Seattle Metro (Bothell, WA) &middot; Remote Worldwide</span>
+              </div>
+              <div class="channel-item">
+                <span class="mono-label">INQUIRIES ROUTED TO</span>
+                <span class="contact-email-display" data-contact-email>info@stratovector52.com</span>
+              </div>
+              <div class="channel-item">
+                <span class="mono-label">CORE STACK</span>
+                <span>AWS &middot; Azure &middot; Terraform &middot; Kubernetes &middot; ECS &middot; Docker &middot; GitHub Actions &middot; GitLab &middot; TypeScript &middot; Go &middot; Python</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="brief-form" id="missionBriefForm" novalidate>
+            <div class="form-header">
+              <span class="mono-tag">MISSION BRIEF // DIRECT INQUIRY</span>
+            </div>
+
+            <!-- Invisible honeypot field for automated spam filtering -->
+            <label class="hp-field" aria-hidden="true">
+              <span>Website</span>
+              <input type="text" id="clientWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+
+            <div class="form-row two-col">
+              <label class="field">
+                <span>Your Name *</span>
+                <input type="text" id="clientName" name="name" placeholder="Alex Rivera" required />
+              </label>
+              <label class="field">
+                <span>Work Email *</span>
+                <input type="email" id="clientEmail" name="email" placeholder="alex@company.com" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Company / Role</span>
+              <input type="text" id="clientCompany" name="company" placeholder="Acme Robotics (VP Engineering)" />
+            </label>
+
+            <div class="field">
+              <span>Primary Engagement Type</span>
+              <select id="engagementType" name="engagement">
+                <option value="Turnkey Cloud Platform for Your App">Turnkey Cloud Platform for Your App (4–8 weeks)</option>
+                <option value="Bespoke Infrastructure Mission (Creds / CA / IaC)">Bespoke One-Off Mission: Cred Rotation, Internal CA, or IaC (1–4 weeks)</option>
+                <option value="Observability & Incident Velocity (MTTD/MTTR)">Observability, Process &amp; Immutable Layer Tuning (2–6 weeks)</option>
+                <option value="Fractional Principal / Architecture Advisory">Fractional Principal / Architecture Advisory</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span>Which Areas Need Focus?</span>
+              <div class="checkbox-pills" id="focusAreas">
+                <label class="pill-check"><input type="checkbox" value="Turnkey Platform for Our App" checked /><span>Turnkey App Platform</span></label>
+                <label class="pill-check"><input type="checkbox" value="Legacy Password / IAM Credential Rotation" /><span>Credential Rotation</span></label>
+                <label class="pill-check"><input type="checkbox" value="Internal CA / PKI & mTLS" /><span>Internal CA / PKI</span></label>
+                <label class="pill-check"><input type="checkbox" value="CI/CD & OIDC Automation" checked /><span>CI/CD &amp; OIDC</span></label>
+                <label class="pill-check"><input type="checkbox" value="Terraform IaC & Immutable Infra" /><span>Terraform / Immutable</span></label>
+                <label class="pill-check"><input type="checkbox" value="Observability & Lowering MTTD/MTTR" /><span>Observability / MTTD-MTTR</span></label>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Target Timeline &amp; Project Context *</span>
+              <textarea id="projectNotes" name="notes" rows="4" required placeholder="Briefly describe your workload or operational goal (e.g., rotating legacy credentials, adding an internal CA, tuning existing alerts to cut MTTR, or wrapping our app in Terraform + OIDC CI/CD)..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBriefBtn">
+                Send Mission Brief &rarr;
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" id="copyBriefBtn">
+                Copy Summary
+              </button>
+            </div>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong data-brand-name>StratoVector 52</strong>
+        <span>&middot; Project-Based Infrastructure &amp; Platform Consulting by James Nolan</span>
+      </div>
+      <div class="footer-links">
+        <a href="#build-chain">Build Chain</a>
+        <a href="#blueprints">Reference Stack</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#principal">Track Record</a>
+        <a href="https://github.com/bigjimnolan/stratovector52-web" target="_blank" rel="noopener noreferrer" data-repo-link>GitHub Stack &#8599;</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

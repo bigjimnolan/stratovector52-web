@@ -1,0 +1,143 @@
+name: Deploy Application Container (ECS Fargate)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'css/**'
+      - 'js/**'
+      - 'assets/**'
+      - 'server/**'
+      - 'nginx/**'
+      - 'Dockerfile'
+      - 'docker-entrypoint.sh'
+      - 'scripts/post_deploy_test.sh'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-west-2' }}
+  APP_NAME: ${{ vars.APP_NAME || 'consulting-web' }}
+  DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+
+jobs:
+  build-and-deploy:
+    name: Build, Push, Deploy & Verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Deployment Configuration
+        id: check-config
+        run: |
+          if [ -z "${{ secrets.AWS_DEPLOY_ROLE_ARN }}" ] || [ -z "${{ env.DOMAIN_NAME }}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning ::AWS_DEPLOY_ROLE_ARN secret or DOMAIN_NAME variable is not configured. Skipping deployment."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure AWS Credentials (OIDC)
+        if: steps.check-config.outputs.configured == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        if: steps.check-config.outputs.configured == 'true'
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set up Docker Buildx
+        if: steps.check-config.outputs.configured == 'true'
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and Push Immutable Container Image to ECR
+        if: steps.check-config.outputs.configured == 'true'
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.APP_NAME }}:${{ github.sha }}
+            ${{ steps.login-ecr.outputs.registry }}/${{ env.APP_NAME }}:latest
+
+      - name: Capture Pre-Deployment Task Definition
+        id: record-prev-state
+        if: steps.check-config.outputs.configured == 'true'
+        run: |
+          PREV_TASK_DEF=$(aws ecs describe-services \
+            --cluster "${APP_NAME}-cluster" \
+            --services "${APP_NAME}-service" \
+            --region "$AWS_REGION" \
+            --query "services[0].taskDefinition" \
+            --output text)
+          echo "prev_task_def=$PREV_TASK_DEF" >> "$GITHUB_OUTPUT"
+          echo "[+] Recorded previous task definition: $PREV_TASK_DEF"
+
+      - name: Register Immutable Task Definition Revision
+        id: register-task-def
+        if: steps.check-config.outputs.configured == 'true'
+        run: |
+          IMAGE_URI="${{ steps.login-ecr.outputs.registry }}/${APP_NAME}:${{ github.sha }}"
+          TASK_DEF_JSON=$(aws ecs describe-task-definition --task-definition "$APP_NAME" --region "$AWS_REGION")
+          NEW_DEF=$(echo "$TASK_DEF_JSON" | jq --arg IMAGE "$IMAGE_URI" \
+            '.taskDefinition | .containerDefinitions[0].image = $IMAGE | del(.taskDefinitionArn, .revision, .status, .requiresAttributes, .compatibilities, .registeredAt, .registeredBy)')
+          NEW_TASK_DEF_ARN=$(aws ecs register-task-definition \
+            --cli-input-json "$NEW_DEF" \
+            --region "$AWS_REGION" \
+            --query 'taskDefinition.taskDefinitionArn' \
+            --output text)
+          echo "new_task_def=$NEW_TASK_DEF_ARN" >> "$GITHUB_OUTPUT"
+          echo "[+] Registered immutable task definition: $NEW_TASK_DEF_ARN"
+
+      - name: Deploy Rolling Update to ECS Fargate
+        if: steps.check-config.outputs.configured == 'true'
+        run: |
+          aws ecs update-service \
+            --cluster "${APP_NAME}-cluster" \
+            --service "${APP_NAME}-service" \
+            --task-definition "${{ steps.register-task-def.outputs.new_task_def }}" \
+            --region "$AWS_REGION"
+
+      - name: Wait for ECS Service Stability
+        if: steps.check-config.outputs.configured == 'true'
+        run: |
+          echo "[+] Waiting for ECS rolling deployment to stabilize..."
+          aws ecs wait services-stable \
+            --cluster "${APP_NAME}-cluster" \
+            --services "${APP_NAME}-service" \
+            --region "$AWS_REGION"
+          echo "[+] ECS service reached steady state."
+
+      - name: Run Post-Deployment Synthetic Verification
+        id: post-deploy-test
+        if: steps.check-config.outputs.configured == 'true'
+        run: |
+          chmod +x scripts/post_deploy_test.sh
+          ./scripts/post_deploy_test.sh "https://${DOMAIN_NAME}"
+
+      - name: Automated Rollback on Verification Failure
+        if: failure() && steps.post-deploy-test.conclusion == 'failure' && steps.record-prev-state.outputs.prev_task_def != ''
+        run: |
+          echo "::error ::Synthetic verification failed! Rolling back to ${{ steps.record-prev-state.outputs.prev_task_def }}..."
+          aws ecs update-service \
+            --cluster "${APP_NAME}-cluster" \
+            --service "${APP_NAME}-service" \
+            --task-definition "${{ steps.record-prev-state.outputs.prev_task_def }}" \
+            --force-new-deployment \
+            --region "$AWS_REGION"
+          aws ecs wait services-stable \
+            --cluster "${APP_NAME}-cluster" \
+            --services "${APP_NAME}-service" \
+            --region "$AWS_REGION"
+          echo "[+] Automated rollback complete. Previous healthy revision restored."
+          exit 1

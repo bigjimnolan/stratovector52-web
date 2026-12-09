@@ -1,0 +1,17 @@
+# Copy this file to terraform.tfvars (gitignored) and populate your target values,
+# or pass them via TF_VAR_* environment variables in CI/CD.
+
+aws_region           = "us-west-2"
+environment          = "prod"
+project_name         = "my-consulting-site"
+app_name             = "my-consulting-web"
+role_prefix          = "MyConsultingWeb"
+domain_name          = "example.com"
+github_repo          = "owner/repo-name"
+email_transport      = "ses"
+enable_ses_sending   = true
+create_oidc_provider = false
+
+# Optional overrides (default to info@<domain_name> and noreply@<domain_name>)
+# contact_to_email   = "info@example.com"
+# contact_from_email = "noreply@example.com"

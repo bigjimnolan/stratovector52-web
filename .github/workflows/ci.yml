@@ -1,0 +1,95 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # ============================================================================
+  # 1. Frontend, Backend & Script Syntax Validation
+  # ============================================================================
+  code-check:
+    name: JS, Node Backend & Shell Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Frontend & Backend JavaScript Syntax
+        run: |
+          node --check js/main.js
+          node --check server/index.js
+
+      - name: Validate Shell Scripts
+        run: |
+          bash -n scripts/post_deploy_test.sh
+          bash -n scripts/setup_github_oidc.sh
+          bash -n scripts/setup_github_secrets.sh
+          sh -n docker-entrypoint.sh
+
+  # ============================================================================
+  # 2. Terraform Format & Syntax Validation
+  # ============================================================================
+  terraform-check:
+    name: Terraform Format & Validation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.0
+
+      - name: Verify Terraform Formatting
+        run: terraform fmt -check -diff
+
+      - name: Initialize Terraform (Backend-Agnostic)
+        run: terraform init -backend=false
+
+      - name: Validate Terraform Configuration
+        run: terraform validate
+
+  # ============================================================================
+  # 3. Hardened Container Build & Synthetic API/Proxy Smoke Test
+  # ============================================================================
+  docker-smoke-test:
+    name: Container Build & Synthetic Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Container Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          load: true
+          push: false
+          tags: consulting-web:ci-test
+
+      - name: Run Synthetic Probes Against Container (Nginx + Node API)
+        run: |
+          docker run -d --rm -p 8080:8080 -e EMAIL_TRANSPORT=log --name web-ci consulting-web:ci-test
+          trap 'docker stop web-ci || true' EXIT
+          sleep 2
+          chmod +x scripts/post_deploy_test.sh
+          ./scripts/post_deploy_test.sh "http://127.0.0.1:8080"
