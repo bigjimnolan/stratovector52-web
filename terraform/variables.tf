@@ -102,3 +102,15 @@ variable "create_oidc_provider" {
   type        = bool
   default     = false
 }
+
+variable "site_verification_txt" {
+  description = "Optional apex TXT verification record (e.g., Google Workspace / domain verification) supplied via .env or TF_VAR_site_verification_txt"
+  type        = string
+  default     = ""
+}
+
+variable "apex_txt_records" {
+  description = "Optional additional apex TXT records (e.g., SPF) merged with site_verification_txt into the single Route 53 apex TXT RRSet"
+  type        = list(string)
+  default     = []
+}

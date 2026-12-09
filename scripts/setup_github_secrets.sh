@@ -8,6 +8,7 @@ PROJECT_NAME="${PROJECT_NAME:-${APP_NAME}}"
 ROLE_PREFIX="${ROLE_PREFIX:-ConsultingWeb}"
 AWS_REGION="${AWS_REGION:-us-west-2}"
 CREATE_OIDC_PROVIDER="${CREATE_OIDC_PROVIDER:-false}"
+SITE_VERIFICATION_TXT="${SITE_VERIFICATION_TXT:-}"
 
 if [ -z "${GITHUB_REPO}" ] || [ -z "${DOMAIN_NAME}" ]; then
   echo "[-] Error: GITHUB_REPO (arg 1 or env) and DOMAIN_NAME (env) are required."
@@ -54,6 +55,9 @@ gh variable set PROJECT_NAME --body "${PROJECT_NAME}" --repo "${GITHUB_REPO}"
 gh variable set ROLE_PREFIX          --body "${ROLE_PREFIX}"          --repo "${GITHUB_REPO}"
 gh variable set AWS_REGION           --body "${AWS_REGION}"           --repo "${GITHUB_REPO}"
 gh variable set CREATE_OIDC_PROVIDER --body "${CREATE_OIDC_PROVIDER}" --repo "${GITHUB_REPO}"
+if [ -n "${SITE_VERIFICATION_TXT}" ]; then
+  gh variable set SITE_VERIFICATION_TXT --body "${SITE_VERIFICATION_TXT}" --repo "${GITHUB_REPO}"
+fi
 
 echo "[+] Configured GitHub Actions secrets & variables for ${GITHUB_REPO}:"
 gh secret list --repo "${GITHUB_REPO}"

@@ -72,3 +72,21 @@ resource "aws_route53_record" "www" {
     evaluate_target_health = true
   }
 }
+
+# 7. Optional Apex TXT Records (Site Verification, SPF, etc. — Config-Driven)
+locals {
+  apex_txt_values = distinct(compact(concat(
+    var.apex_txt_records,
+    var.site_verification_txt != "" ? [var.site_verification_txt] : []
+  )))
+}
+
+resource "aws_route53_record" "apex_txt" {
+  count = length(local.apex_txt_values) > 0 ? 1 : 0
+
+  zone_id = data.aws_route53_zone.main.zone_id
+  name    = var.domain_name
+  type    = "TXT"
+  ttl     = 300
+  records = local.apex_txt_values
+}

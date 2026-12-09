@@ -69,6 +69,7 @@ jobs:
           TF_VAR_github_repo: ${{ github.repository }}
           TF_VAR_email_transport: ${{ vars.EMAIL_TRANSPORT || 'ses' }}
           TF_VAR_create_oidc_provider: ${{ vars.CREATE_OIDC_PROVIDER || 'false' }}
+          TF_VAR_site_verification_txt: ${{ vars.SITE_VERIFICATION_TXT || '' }}
         run: |
           terraform plan -out=tfplan
           terraform apply -auto-approve tfplan
