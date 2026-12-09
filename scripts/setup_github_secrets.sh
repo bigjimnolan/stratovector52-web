@@ -9,6 +9,7 @@ ROLE_PREFIX="${ROLE_PREFIX:-ConsultingWeb}"
 AWS_REGION="${AWS_REGION:-us-west-2}"
 CREATE_OIDC_PROVIDER="${CREATE_OIDC_PROVIDER:-false}"
 SITE_VERIFICATION_TXT="${SITE_VERIFICATION_TXT:-}"
+MX_RECORD="${MX_RECORD:-}"
 
 if [ -z "${GITHUB_REPO}" ] || [ -z "${DOMAIN_NAME}" ]; then
   echo "[-] Error: GITHUB_REPO (arg 1 or env) and DOMAIN_NAME (env) are required."
@@ -57,6 +58,9 @@ gh variable set AWS_REGION           --body "${AWS_REGION}"           --repo "${
 gh variable set CREATE_OIDC_PROVIDER --body "${CREATE_OIDC_PROVIDER}" --repo "${GITHUB_REPO}"
 if [ -n "${SITE_VERIFICATION_TXT}" ]; then
   gh variable set SITE_VERIFICATION_TXT --body "${SITE_VERIFICATION_TXT}" --repo "${GITHUB_REPO}"
+fi
+if [ -n "${MX_RECORD}" ]; then
+  gh variable set MX_RECORD --body "${MX_RECORD}" --repo "${GITHUB_REPO}"
 fi
 
 echo "[+] Configured GitHub Actions secrets & variables for ${GITHUB_REPO}:"

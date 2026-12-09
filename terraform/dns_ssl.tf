@@ -90,3 +90,21 @@ resource "aws_route53_record" "apex_txt" {
   ttl     = 300
   records = local.apex_txt_values
 }
+
+# 8. Optional Apex MX Records (Inbound Email Routing — Config-Driven)
+locals {
+  apex_mx_values = distinct(compact(concat(
+    var.mx_records,
+    var.mx_record != "" ? [var.mx_record] : []
+  )))
+}
+
+resource "aws_route53_record" "apex_mx" {
+  count = length(local.apex_mx_values) > 0 ? 1 : 0
+
+  zone_id = data.aws_route53_zone.main.zone_id
+  name    = var.domain_name
+  type    = "MX"
+  ttl     = 300
+  records = local.apex_mx_values
+}

@@ -13,6 +13,7 @@ DOMAIN_NAME           ?=
 GITHUB_REPO           ?=
 CREATE_OIDC_PROVIDER  ?= false
 SITE_VERIFICATION_TXT ?=
+MX_RECORD             ?=
 TF_IMAGE              ?= hashicorp/terraform:1.10
 
 PROJECT_ROOT := $(PWD)
@@ -36,6 +37,7 @@ TF_RUN = bash -c 'eval $$(aws configure export-credentials --format env 2>/dev/n
 		-e TF_VAR_role_prefix="$(ROLE_PREFIX)" \
 		-e TF_VAR_create_oidc_provider="$(CREATE_OIDC_PROVIDER)" \
 		-e TF_VAR_site_verification_txt="$(SITE_VERIFICATION_TXT)" \
+		-e TF_VAR_mx_record="$(MX_RECORD)" \
 		$(if $(DOMAIN_NAME),-e TF_VAR_domain_name="$(DOMAIN_NAME)",) \
 		$(if $(GITHUB_REPO),-e TF_VAR_github_repo="$(GITHUB_REPO)",) \
 		-w /workspace/terraform \
@@ -216,6 +218,7 @@ setup-github-secrets:
 		AWS_REGION="$(AWS_REGION)" DOMAIN_NAME="$(DOMAIN_NAME)" \
 		CREATE_OIDC_PROVIDER="$(CREATE_OIDC_PROVIDER)" \
 		SITE_VERIFICATION_TXT="$(SITE_VERIFICATION_TXT)" \
+		MX_RECORD="$(MX_RECORD)" \
 		bash scripts/setup_github_secrets.sh "$(GITHUB_REPO)"
 
 setup-github-permissions: setup-github-oidc setup-github-secrets

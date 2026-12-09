@@ -114,3 +114,15 @@ variable "apex_txt_records" {
   type        = list(string)
   default     = []
 }
+
+variable "mx_record" {
+  description = "Optional single apex MX record in Route 53 '<priority> <host>' format (e.g., '1 SMTP.GOOGLE.COM') supplied via .env or TF_VAR_mx_record"
+  type        = string
+  default     = ""
+}
+
+variable "mx_records" {
+  description = "Optional list of additional apex MX records merged with mx_record into the Route 53 apex MX RRSet"
+  type        = list(string)
+  default     = []
+}
