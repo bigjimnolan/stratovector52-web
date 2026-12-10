@@ -14,6 +14,7 @@ const SITE_CONFIG = {
   contactEmail: 'info@stratovector52.com',
   contactEndpoint: '/api/contact',
   repoUrl: 'https://github.com/bigjimnolan/stratovector52-web',
+  linkedinUrl: 'https://www.linkedin.com/company/stratovector52',
 };
 
 const BUILD_CHAIN_STAGES = {
@@ -156,6 +157,9 @@ function applySiteConfig() {
   });
   document.querySelectorAll('[data-repo-link]').forEach((el) => {
     el.setAttribute('href', SITE_CONFIG.repoUrl);
+  });
+  document.querySelectorAll('[data-linkedin-link]').forEach((el) => {
+    el.setAttribute('href', SITE_CONFIG.linkedinUrl);
   });
   document.title = `${SITE_CONFIG.brandName} | Infrastructure, Platform & Cloud Engineering Consulting`;
 }
