@@ -75,9 +75,12 @@ resource "aws_route53_record" "www" {
 
 # 7. Optional Apex TXT Records (Site Verification, SPF, etc. — Config-Driven)
 locals {
+  effective_spf = var.spf_record != "" ? var.spf_record : (var.enable_ses_sending ? "v=spf1 include:amazonses.com ~all" : "")
+
   apex_txt_values = distinct(compact(concat(
     var.apex_txt_records,
-    var.site_verification_txt != "" ? [var.site_verification_txt] : []
+    var.site_verification_txt != "" ? [var.site_verification_txt] : [],
+    local.effective_spf != "" ? [local.effective_spf] : []
   )))
 }
 

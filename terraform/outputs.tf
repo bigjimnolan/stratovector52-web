@@ -38,6 +38,11 @@ output "acm_certificate_arn" {
   value       = aws_acm_certificate_validation.cert.certificate_arn
 }
 
+output "ses_domain_identity_arn" {
+  description = "ARN of the verified Amazon SES domain identity (when enabled)"
+  value       = var.enable_ses_sending ? aws_ses_domain_identity.main[0].arn : null
+}
+
 output "github_actions_oidc_provider_arn" {
   description = "ARN of the GitHub Actions OIDC identity provider"
   value       = local.github_oidc_provider_arn

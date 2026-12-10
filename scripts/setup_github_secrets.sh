@@ -10,6 +10,7 @@ AWS_REGION="${AWS_REGION:-us-west-2}"
 CREATE_OIDC_PROVIDER="${CREATE_OIDC_PROVIDER:-false}"
 SITE_VERIFICATION_TXT="${SITE_VERIFICATION_TXT:-}"
 MX_RECORD="${MX_RECORD:-}"
+SPF_RECORD="${SPF_RECORD:-}"
 
 if [ -z "${GITHUB_REPO}" ] || [ -z "${DOMAIN_NAME}" ]; then
   echo "[-] Error: GITHUB_REPO (arg 1 or env) and DOMAIN_NAME (env) are required."
@@ -61,6 +62,9 @@ if [ -n "${SITE_VERIFICATION_TXT}" ]; then
 fi
 if [ -n "${MX_RECORD}" ]; then
   gh variable set MX_RECORD --body "${MX_RECORD}" --repo "${GITHUB_REPO}"
+fi
+if [ -n "${SPF_RECORD}" ]; then
+  gh variable set SPF_RECORD --body "${SPF_RECORD}" --repo "${GITHUB_REPO}"
 fi
 
 echo "[+] Configured GitHub Actions secrets & variables for ${GITHUB_REPO}:"

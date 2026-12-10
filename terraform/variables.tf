@@ -126,3 +126,20 @@ variable "mx_records" {
   type        = list(string)
   default     = []
 }
+
+variable "spf_record" {
+  description = "Optional apex SPF TXT record (e.g., 'v=spf1 include:_spf.google.com include:amazonses.com ~all'). When empty and enable_ses_sending is true, defaults to 'v=spf1 include:amazonses.com ~all'."
+  type        = string
+  default     = ""
+}
+
+variable "dmarc_policy" {
+  description = "DMARC policy for _dmarc.<domain> ('none', 'quarantine', or 'reject')"
+  type        = string
+  default     = "none"
+
+  validation {
+    condition     = contains(["none", "quarantine", "reject"], var.dmarc_policy)
+    error_message = "dmarc_policy must be 'none', 'quarantine', or 'reject'."
+  }
+}
